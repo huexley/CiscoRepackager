@@ -1,0 +1,52 @@
+name: CiscoRepackager
+
+options:
+  bundleIdPrefix: com.ciscorepackager
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "13.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ALWAYS_SEARCH_USER_PATHS: NO
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  CiscoRepackager:
+    type: application
+    platform: macOS
+
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
+
+    settings:
+      base:
+        PRODUCT_NAME: CiscoRepackager
+        PRODUCT_BUNDLE_IDENTIFIER: com.ciscorepackager.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleName: CiscoRepackager
+        CFBundleDisplayName: CiscoRepackager
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleIconName: AppIcon
+        LSMinimumSystemVersion: "13.0"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHighResolutionCapable: true
+        NSSupportsAutomaticTermination: false
+        NSHumanReadableCopyright: "Internal packaging tool"
